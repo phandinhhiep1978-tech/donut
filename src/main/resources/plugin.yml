@@ -1,0 +1,24 @@
+name: DonutBaseSpawner
+version: 1.0.0
+main: dev.donutbase.DonutBaseSpawner
+api-version: '1.21'
+description: Spawn base schematic ngầm, ẩn tới khi người chơi đào xuống gần, kèm /kit raid.
+softdepend: [WorldEdit, FastAsyncWorldEdit]
+
+commands:
+  donutbase:
+    description: Quản lý base (spawn / reload / list / bases)
+    usage: /donutbase <spawn [tên_file] [now] | reload | list | bases>
+    permission: donutbase.admin
+  kit:
+    description: Nhận 3 hộp Shulker trang bị raid base
+    usage: /kit
+    permission: donutbase.kit
+
+permissions:
+  donutbase.admin:
+    description: Dùng /donutbase và bỏ qua cooldown của /kit
+    default: op
+  donutbase.kit:
+    description: Dùng /kit
+    default: true

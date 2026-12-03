@@ -1,0 +1,159 @@
+# ============================================================
+#  DonutBaseSpawner - config.yml
+# ============================================================
+
+# World sẽ spawn base (phải là world Overworld đã load).
+world: world
+
+# ---------- Vùng spawn 30k x 30k ----------
+# true  = lấy X,Z của điểm spawn world làm tâm vùng.
+# false = dùng center-x / center-z bên dưới.
+use-world-spawn: true
+center-x: 0
+center-z: 0
+# Kích thước vùng (30000 = +/-15000 block quanh tâm).
+# randomX = centerX + random(-zone-size/2, +zone-size/2), Z tương tự.
+zone-size: 30000
+
+# Khoảng cách tối thiểu (block) giữa tâm hai base để không đè nhau.
+min-distance: 300
+
+# ---------- Độ sâu ----------
+# Đáy thấp nhất của hố (lớp vỏ nằm thấp hơn 1 block, không tụt dưới đáy world).
+min-y: -50
+# Đỉnh cao nhất của hố tính cả lớp vỏ. Plugin luôn ép thêm trần cứng Y = 30,
+# dù bạn ghi số lớn hơn.
+max-y: 25
+
+# ---------- Hố ----------
+hole:
+  # FIXED = dùng kích thước cố định ở "fixed"; RANDOM = bốc ngẫu nhiên trong "random".
+  mode: RANDOM
+  # SQUARE = hố vuông (dài = rộng); RECTANGLE = hình chữ nhật.
+  shape: RECTANGLE
+  # Khoảng trống tối thiểu giữa schematic và vách hố (block).
+  # Hố luôn tự nới ra để bao trùm schematic + khoảng này.
+  min-padding: 5
+  # Kích thước cố định. length chạy theo trục X, width chạy theo trục Z.
+  fixed:
+    length: 40
+    width: 40
+    height: 20
+  # Khoảng ngẫu nhiên (bao gồm hai đầu).
+  random:
+    min-length: 30
+    max-length: 50
+    min-width: 30
+    max-width: 50
+    min-height: 15
+    max-height: 25
+  # Bọc vỏ đặc quanh hố (dày 1 block) để nước/dung nham không tràn vào
+  # và khối đánh dấu có chỗ bám.
+  hull-enabled: true
+  hull-material: STONE
+
+# ---------- Ẩn base khỏi mặt đất ----------
+# Base KHÔNG tồn tại trong world cho tới khi có người chơi đủ gần và đủ thấp,
+# nên Freecam / X-Ray / ESP từ trên mặt đất không có gì để thấy.
+reveal:
+  # Người chơi có Y <= giá trị này mới kích hoạt.
+  trigger-y: 25
+  # Bán kính ngang (block) tính từ tâm base. Plugin tự nới ra nếu hố to hơn.
+  trigger-radius: 64
+  # Bao nhiêu tick kiểm tra một lần (20 tick = 1 giây).
+  check-interval-ticks: 10
+
+# ---------- Khối đánh dấu cho client ----------
+markers:
+  enabled: true
+  # Cách đặt KELP: một cột kelp nhỏ trên sàn hố.
+  kelp:
+    # Số block cao của cột kelp.
+    height: 3
+    # true = bao 4 phía bằng wall-material để nước của kelp không tràn ra hố
+    # và kelp không vỡ. false = không bao (nước sẽ chảy ra).
+    protect: true
+    wall-material: DEEPSLATE_BRICKS
+  # Mỗi mục: material, amount (số lần đặt), placement.
+  # placement:
+  #   FLOOR   = mọc từ sàn hố
+  #   CEILING = treo từ trần hố
+  #   WALLS   = mọc từ vách hố
+  #   ROOF    = đặt trên nóc công trình schematic
+  #   CHEST   = cạnh rương / thùng / shulker trong schematic (chỉ khối thường, không dùng cluster)
+  # Muốn thêm/bớt thì thêm/xóa mục tùy ý. KELP luôn đặt trên sàn hố.
+  list:
+    rim-blocks:
+      material: AMETHYST_BLOCK
+      amount: 12
+      placement: FLOOR
+    ceiling-budding:
+      material: BUDDING_AMETHYST
+      amount: 8
+      placement: CEILING
+    wall-clusters:
+      material: AMETHYST_CLUSTER
+      amount: 20
+      placement: WALLS
+    roof-blocks:
+      material: AMETHYST_BLOCK
+      amount: 6
+      placement: ROOF
+    chest-blocks:
+      material: AMETHYST_BLOCK
+      amount: 6
+      placement: CHEST
+    kelp-pods:
+      material: KELP
+      amount: 4
+      placement: FLOOR
+
+# ---------- /kit ----------
+kit:
+  # Thời gian chờ giữa hai lần dùng (giây). 0 = không giới hạn. Admin bỏ qua.
+  cooldown-seconds: 0
+  # Mỗi hộp: name (hỗ trợ &-màu), color (màu Shulker Box), items.
+  # Dòng item: MATERIAL SỐ_LƯỢNG [ENCHANT:CẤP ...] [potion=id_thuốc]
+  # Số lượng lớn hơn 1 stack sẽ tự tách stack (192 = 3 stack). Mỗi hộp chứa tối đa 27 ô.
+  boxes:
+    gear:
+      name: "&5&lGear Box"
+      color: PURPLE
+      items:
+        - "NETHERITE_HELMET 1 PROTECTION:4 UNBREAKING:3 MENDING:1"
+        - "NETHERITE_CHESTPLATE 1 BLAST_PROTECTION:4 UNBREAKING:3 MENDING:1"
+        - "NETHERITE_LEGGINGS 1 BLAST_PROTECTION:4 UNBREAKING:3 MENDING:1"
+        - "NETHERITE_BOOTS 1 PROTECTION:4 UNBREAKING:3 MENDING:1"
+        - "ELYTRA 1 UNBREAKING:3 MENDING:1"
+        - "FIREWORK_ROCKET 192"
+        - "TRIDENT 1 RIPTIDE:3 UNBREAKING:3 MENDING:1"
+        - "WATER_BUCKET 1"
+        - "NETHERITE_SWORD 1 SHARPNESS:5 KNOCKBACK:2 UNBREAKING:3 MENDING:1"
+    tools:
+      name: "&6&lTools Box"
+      color: ORANGE
+      items:
+        - "NETHERITE_PICKAXE 1 EFFICIENCY:5 UNBREAKING:3 FORTUNE:3 MENDING:1"
+        - "NETHERITE_PICKAXE 1 EFFICIENCY:5 UNBREAKING:3 SILK_TOUCH:1 MENDING:1"
+        - "NETHERITE_AXE 1 SHARPNESS:5 EFFICIENCY:5 UNBREAKING:3 MENDING:1"
+        - "NETHERITE_SHOVEL 1 EFFICIENCY:5 UNBREAKING:3 MENDING:1"
+        - "GOLDEN_APPLE 128"
+        - "ENCHANTED_GOLDEN_APPLE 64"
+        - "GOLDEN_CARROT 128"
+        - "TORCH 128"
+        - "COBBLESTONE 64"
+        - "OBSIDIAN 64"
+    crystal:
+      name: "&c&lCrystal Box"
+      color: RED
+      items:
+        - "TOTEM_OF_UNDYING 10"
+        - "END_CRYSTAL 128"
+        - "OBSIDIAN 128"
+        - "RESPAWN_ANCHOR 64"
+        - "GLOWSTONE 64"
+        - "EXPERIENCE_BOTTLE 128"
+        - "ENDER_PEARL 32"
+        - "POTION 2 potion=strong_swiftness"
+        - "POTION 2 potion=strong_strength"
+        - "POTION 2 potion=long_fire_resistance"
